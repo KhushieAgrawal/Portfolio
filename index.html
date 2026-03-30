@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Your Name — Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <!-- Custom Cursor -->
+  <div class="cursor-dot"></div>
+  <div class="cursor-ring"></div>
+
+  <!-- Noise Overlay -->
+  <div class="noise"></div>
+
+  <!-- Canvas for particles -->
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- ─── NAVBAR ─── -->
+  <nav class="navbar">
+    <div class="nav-logo">K<span class="dot">.</span></div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li>
+        <a href="assets/resume.pdf" target="_blank" class="nav-resume-btn">
+          <i class="fas fa-file-arrow-down"></i> Resume
+        </a>
+      </li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="#about" class="mob-link">About</a></li>
+      <li><a href="#skills" class="mob-link">Skills</a></li>
+      <li><a href="#projects" class="mob-link">Projects</a></li>
+      <li><a href="#education" class="mob-link">Education</a></li>
+      <li><a href="#contact" class="mob-link">Contact</a></li>
+      <li><a href="assets/resume.pdf" target="_blank" class="mob-link">Resume ↗</a></li>
+    </ul>
+  </div>
+
+  <!-- ─── HERO ─── -->
+  <section class="hero" id="home">
+    <div class="hero-inner">
+      <p class="hero-greeting reveal">Hey there, I'm</p>
+      <h1 class="hero-name reveal">
+        Your<br/><span class="stroke-text">Name</span>
+      </h1>
+      <div class="hero-role reveal">
+        <span class="role-prefix">I build </span>
+        <span class="typed-text" id="typedText"></span>
+        <span class="type-cursor">|</span>
+      </div>
+      <p class="hero-sub reveal">
+        AI/ML Engineer & Full-Stack Developer based in Pune 🇮🇳<br/>
+        Turning ideas into intelligent, beautiful software.
+      </p>
+      <div class="hero-cta reveal">
+        <a href="#projects" class="btn-primary">View My Work</a>
+        <a href="#contact" class="btn-ghost">Let's Talk</a>
+      </div>
+      <div class="hero-social reveal">
+        <a href="https://github.com/" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+        <a href="https://linkedin.com/" target="_blank" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="mailto:you@email.com" title="Email"><i class="fas fa-envelope"></i></a>
+      </div>
+    </div>
+    <div class="hero-blob"></div>
+    <div class="scroll-indicator">
+      <span>scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ─── ABOUT ─── -->
+  <section class="section about" id="about">
+    <div class="container">
+      <div class="section-tag reveal">01 — About</div>
+      <div class="about-grid">
+        <div class="about-img-wrap reveal">
+          <div class="about-img-frame">
+            <img src="assets/profile.jpg" alt="Your Name" />
+            <div class="img-accent"></div>
+          </div>
+          <div class="about-badge">
+            <span class="badge-icon">⚡</span>
+            <span>Open to Opportunities</span>
+          </div>
+        </div>
+        <div class="about-content">
+          <h2 class="section-title reveal">A little about <span class="highlight">me</span></h2>
+          <p class="reveal">
+            I'm a passionate <strong>AI/ML enthusiast</strong> and developer currently pursuing my degree at SIT Pune. I love building things that are both technically sharp and visually stunning.
+          </p>
+          <p class="reveal">
+            From training YOLOv8 models for road safety detection to crafting full-stack web apps, I'm always chasing the intersection of <em>intelligence</em> and <em>design</em>.
+          </p>
+          <p class="reveal">
+            When I'm not coding, you'll find me exploring new tech, contributing to projects, or obsessing over clean UI.
+          </p>
+          <div class="about-stats reveal">
+            <div class="stat">
+              <span class="stat-num">10+</span>
+              <span class="stat-label">Projects Built</span>
+            </div>
+            <div class="stat">
+              <span class="stat-num">3+</span>
+              <span class="stat-label">Years Coding</span>
+            </div>
+            <div class="stat">
+              <span class="stat-num">∞</span>
+              <span class="stat-label">Cups of Chai</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SKILLS ─── -->
+  <section class="section skills" id="skills">
+    <div class="container">
+      <div class="section-tag reveal">02 — Skills</div>
+      <h2 class="section-title reveal">What I work <span class="highlight">with</span></h2>
+      <div class="skills-grid reveal">
+
+        <div class="skill-card">
+          <div class="skill-card-icon">🤖</div>
+          <h3>AI / ML</h3>
+          <div class="skill-tags">
+            <span>Python</span><span>PyTorch</span><span>TensorFlow</span>
+            <span>YOLOv8</span><span>OpenCV</span><span>Scikit-learn</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-card-icon">🌐</div>
+          <h3>Web Dev</h3>
+          <div class="skill-tags">
+            <span>HTML</span><span>CSS</span><span>JavaScript</span>
+            <span>React</span><span>FastAPI</span><span>Node.js</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-card-icon">🛠️</div>
+          <h3>Tools & Platforms</h3>
+          <div class="skill-tags">
+            <span>Git</span><span>GitHub</span><span>VS Code</span>
+            <span>Vercel</span><span>Hugging Face</span><span>Roboflow</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-card-icon">📦</div>
+          <h3>Other</h3>
+          <div class="skill-tags">
+            <span>Java</span><span>SQL</span><span>Raspberry Pi</span>
+            <span>REST APIs</span><span>Gradio</span><span>Linux</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── PROJECTS ─── -->
+  <section class="section projects" id="projects">
+    <div class="container">
+      <div class="section-tag reveal">03 — Projects</div>
+      <h2 class="section-title reveal">Things I've <span class="highlight">built</span></h2>
+      <div class="projects-grid">
+
+        <!-- Project Card 1 -->
+        <div class="project-card reveal" data-tilt>
+          <div class="project-top">
+            <div class="project-icon">🛡️</div>
+            <div class="project-links">
+              <a href="#" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+              <a href="#" target="_blank" title="Live Demo"><i class="fas fa-arrow-up-right-from-square"></i></a>
+            </div>
+          </div>
+          <h3 class="project-title">Road Safety Violation Detector</h3>
+          <p class="project-desc">
+            AI-powered system using cascaded YOLOv8 models to detect helmet and seatbelt violations in real-time. Deployed on Hugging Face Spaces with FastAPI + Gradio, with Raspberry Pi edge integration.
+          </p>
+          <div class="project-tech">
+            <span>YOLOv8</span><span>FastAPI</span><span>Gradio</span><span>Raspberry Pi</span>
+          </div>
+        </div>
+
+        <!-- Project Card 2 -->
+        <div class="project-card reveal" data-tilt>
+          <div class="project-top">
+            <div class="project-icon">🍷</div>
+            <div class="project-links">
+              <a href="#" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+              <a href="#" target="_blank" title="Live Demo"><i class="fas fa-arrow-up-right-from-square"></i></a>
+            </div>
+          </div>
+          <h3 class="project-title">Wine Quality Classifier</h3>
+          <p class="project-desc">
+            KNN-based classification and regression model on UCI Red Wine dataset. Built in Google Colab with full EDA, feature engineering, and model evaluation pipeline.
+          </p>
+          <div class="project-tech">
+            <span>Python</span><span>Scikit-learn</span><span>KNN</span><span>Colab</span>
+          </div>
+        </div>
+
+        <!-- Project Card 3 -->
+        <div class="project-card reveal" data-tilt>
+          <div class="project-top">
+            <div class="project-icon">🏦</div>
+            <div class="project-links">
+              <a href="#" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+              <a href="#" target="_blank" title="Live Demo"><i class="fas fa-arrow-up-right-from-square"></i></a>
+            </div>
+          </div>
+          <h3 class="project-title">Banking System (OOP)</h3>
+          <p class="project-desc">
+            Multi-file Java banking system implementing inheritance, polymorphism, custom exceptions, and constructor chaining. Clean architecture with real-world OOP patterns.
+          </p>
+          <div class="project-tech">
+            <span>Java</span><span>OOP</span><span>Inheritance</span><span>Exceptions</span>
+          </div>
+        </div>
+
+        <!-- Project Card 4 — Add more as you build! -->
+        <div class="project-card reveal featured" data-tilt>
+          <div class="project-top">
+            <div class="project-icon">✨</div>
+            <div class="project-links">
+              <a href="#" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+              <a href="#" target="_blank" title="Live Demo"><i class="fas fa-arrow-up-right-from-square"></i></a>
+            </div>
+          </div>
+          <span class="featured-badge">Featured</span>
+          <h3 class="project-title">Add Your Next Project Here</h3>
+          <p class="project-desc">
+            Got something cooking? Drop your next big project here and let it shine. This card has a special featured style — use it for your best work.
+          </p>
+          <div class="project-tech">
+            <span>Your</span><span>Tech</span><span>Stack</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── EDUCATION ─── -->
+  <section class="section education" id="education">
+    <div class="container">
+      <div class="section-tag reveal">04 — Education</div>
+      <h2 class="section-title reveal">Where I've <span class="highlight">studied</span></h2>
+      <div class="timeline">
+
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span class="timeline-year">2022 — Present</span>
+            <h3>B.Tech — Computer Engineering</h3>
+            <p class="timeline-place">Symbiosis Institute of Technology (SIT), Pune</p>
+            <p>Specializing in AI/ML, data structures, web technologies, and software engineering. Active in college projects and tech communities.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span class="timeline-year">2020 — 2022</span>
+            <h3>Higher Secondary (HSC) — Science</h3>
+            <p class="timeline-place">Your School Name, City</p>
+            <p>Focused on Physics, Chemistry, and Mathematics. Developed early interest in programming and problem-solving.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CONTACT ─── -->
+  <section class="section contact" id="contact">
+    <div class="container">
+      <div class="section-tag reveal">05 — Contact</div>
+      <h2 class="section-title reveal">Let's <span class="highlight">connect</span></h2>
+      <p class="contact-sub reveal">
+        Whether it's a project, internship, collab, or just a hello — my inbox is always open.
+      </p>
+
+      <div class="contact-grid">
+        <div class="contact-links reveal">
+          <a href="mailto:you@email.com" class="contact-item">
+            <div class="contact-item-icon"><i class="fas fa-envelope"></i></div>
+            <div>
+              <span class="contact-label">Email</span>
+              <span class="contact-val">you@email.com</span>
+            </div>
+            <i class="fas fa-arrow-right contact-arrow"></i>
+          </a>
+          <a href="https://linkedin.com/" target="_blank" class="contact-item">
+            <div class="contact-item-icon"><i class="fab fa-linkedin-in"></i></div>
+            <div>
+              <span class="contact-label">LinkedIn</span>
+              <span class="contact-val">linkedin.com/in/yourname</span>
+            </div>
+            <i class="fas fa-arrow-right contact-arrow"></i>
+          </a>
+          <a href="https://github.com/" target="_blank" class="contact-item">
+            <div class="contact-item-icon"><i class="fab fa-github"></i></div>
+            <div>
+              <span class="contact-label">GitHub</span>
+              <span class="contact-val">github.com/yourname</span>
+            </div>
+            <i class="fas fa-arrow-right contact-arrow"></i>
+          </a>
+          <a href="assets/resume.pdf" target="_blank" class="contact-item">
+            <div class="contact-item-icon"><i class="fas fa-file-pdf"></i></div>
+            <div>
+              <span class="contact-label">Resume</span>
+              <span class="contact-val">Download PDF</span>
+            </div>
+            <i class="fas fa-arrow-right contact-arrow"></i>
+          </a>
+        </div>
+
+        <form class="contact-form reveal" id="contactForm">
+          <div class="form-group">
+            <input type="text" id="name" placeholder="Your Name" required />
+            <label for="name">Your Name</label>
+          </div>
+          <div class="form-group">
+            <input type="email" id="email" placeholder="Your Email" required />
+            <label for="email">Your Email</label>
+          </div>
+          <div class="form-group">
+            <textarea id="message" rows="5" placeholder="Your Message" required></textarea>
+            <label for="message">Your Message</label>
+          </div>
+          <button type="submit" class="btn-primary full-width">
+            Send Message <i class="fas fa-paper-plane"></i>
+          </button>
+          <p class="form-note" id="formNote"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ─── -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>Designed & Built by <strong>Your Name</strong> with ❤️</p>
+      <p class="footer-copy">© 2025 — All rights reserved</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
